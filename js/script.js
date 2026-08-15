@@ -48,7 +48,7 @@ document.head.appendChild(mobileNavStyle);
 // Scroll reveal menggunakan IntersectionObserver (native)
 // ---------------------------------------------------------
 const revealTargets = document.querySelectorAll(
-  '.section-head, .about-lead, .about-body, .skill-card, .project-card, .contact-card'
+  '.section-head, .about-lead, .about-body, .skill-card, .project-card, .contact-card, .hero-stats'
 );
 
 revealTargets.forEach((el) => el.setAttribute('data-reveal', ''));
@@ -73,3 +73,67 @@ document.querySelectorAll('.skill-grid, .project-list, .contact-grid').forEach((
     child.style.transitionDelay = `${i * 60}ms`;
   });
 });
+
+// ---------------------------------------------------------
+// One-Click Salin Email & Toast Notification
+// ---------------------------------------------------------
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-message');
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toastEl) return;
+  if (toastMsg) toastMsg.textContent = message;
+
+  toastEl.classList.add('is-visible');
+
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+  }, 2600);
+}
+
+function copyEmailToClipboard() {
+  const email = 'fata.rmdhn@gmail.com';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard
+      .writeText(email)
+      .then(() => {
+        showToast('Email berhasil disalin ke clipboard!');
+      })
+      .catch(() => {
+        fallbackCopyText(email);
+      });
+  } else {
+    fallbackCopyText(email);
+  }
+}
+
+function fallbackCopyText(text) {
+  const textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.style.position = 'fixed';
+  textArea.style.opacity = '0';
+  document.body.appendChild(textArea);
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    showToast('Email berhasil disalin ke clipboard!');
+  } catch (err) {
+    showToast('Gagal menyalin email');
+  }
+  document.body.removeChild(textArea);
+}
+
+const heroCopyBtn = document.getElementById('heroCopyEmailBtn');
+if (heroCopyBtn) {
+  heroCopyBtn.addEventListener('click', copyEmailToClipboard);
+}
+
+const contactCopyBtn = document.getElementById('contactCopyEmailBtn');
+if (contactCopyBtn) {
+  contactCopyBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    copyEmailToClipboard();
+  });
+}

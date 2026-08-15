@@ -8,6 +8,44 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS CDN dengan konfigurasi tema yang serasi -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        corePlugins: {
+          preflight: false,
+        },
+        theme: {
+          extend: {
+            colors: {
+              paper: '#F5F6F8',
+              surface: '#FFFFFF',
+              ink: '#12151C',
+              muted: '#5B616E',
+              line: '#E3E5EA',
+              accent: '#1F5C6B',
+              'accent-ink': '#0F3641',
+              'accent-soft': '#E4EEEC',
+              gold: '#C98A3E',
+            },
+            fontFamily: {
+              display: ['Fraunces', 'serif'],
+              body: ['Inter', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            animation: {
+              marquee: 'marquee 30s linear infinite',
+            },
+            keyframes: {
+              marquee: {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-100%)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -30,18 +68,58 @@
     <main id="top">
       <!-- HERO -->
       <section class="hero wrap" id="hero">
+        <!-- Ambient Glow Elements -->
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
         <div class="hero-text">
-          <p class="eyebrow"><span class="eyebrow-dot"></span>Tersedia untuk peluang kerja &amp; freelance</p>
+          <p class="eyebrow">
+            <span class="eyebrow-ping-wrapper">
+              <span class="eyebrow-ping" aria-hidden="true"></span>
+              <span class="eyebrow-dot"></span>
+            </span>
+            Tersedia untuk peluang kerja &amp; freelance
+          </p>
           <h1 class="hero-title">
             Fata Ramadhan<br />
             <span class="hero-title-accent">Illiyyiin</span>
           </h1>
           <p class="hero-role">Full Stack Web Developer — Membangun Aplikasi Web Skala Enterprise &amp; Antarmuka Modern</p>
           <p class="hero-desc">Berpengalaman merancang arsitektur MVC, integrasi REST API, sistem backend yang aman, serta mengembangkan antarmuka dinamis dan responsif.</p>
+          
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">Lihat proyek saya</a>
             <a href="#contact" class="btn btn-outline">Hubungi saya</a>
+            <a href="mailto:fata.rmdhn@gmail.com?subject=Unduh%20CV%20Fata%20Ramadhan" class="btn btn-ghost btn-cv" title="Unduh CV Fata Ramadhan">
+              <svg class="w-4 h-4 text-current flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Unduh CV</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-quick-copy" id="heroCopyEmailBtn" title="Salin Email ke Clipboard">
+              <svg class="w-4 h-4 text-current flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="btn-copy-label">Salin Email</span>
+            </button>
           </div>
+
+          <!-- QUICK IMPACT STATS -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Web Apps Live</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">14+</span>
+              <span class="stat-label">Tech Stack Mastered</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Clean &amp; Responsive</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">&lt; 24h</span>
+              <span class="stat-label">Fast Response</span>
+            </div>
+          </div>
+
           <div class="hero-meta">
             <div class="meta-item">
               <span class="meta-label">Lokasi</span>
@@ -57,10 +135,279 @@
         <div class="hero-media">
           <div class="frame-corners" aria-hidden="true"><span class="corner tl"></span><span class="corner tr"></span> <span class="corner bl"></span><span class="corner br"></span></div>
           <img src="assets/images/profile.png" alt="Foto Fata Ramadhan Illiyyiin" class="hero-photo" />
-          <span class="tag-chip tag-chip-1">&lt;fullstack/&gt;</span>
-          <span class="tag-chip tag-chip-2">UI · Backend</span>
+          <span class="tag-chip tag-chip-1 float-chip-1">&lt;fullstack/&gt;</span>
+          <span class="tag-chip tag-chip-2 float-chip-2">UI · Backend</span>
         </div>
       </section>
+
+      <!-- INFINITE AUTO-SCROLLING TECH MARQUEE -->
+      <div class="marquee-section relative w-full overflow-hidden py-6 sm:py-8 my-4 select-none group" aria-label="Keahlian Teknologi dan Tools">
+        <!-- Fade Gradient Sisi Kiri -->
+        <div class="marquee-fade-left absolute left-0 top-0 bottom-0 w-20 sm:w-36 md:w-48 z-10 pointer-events-none bg-gradient-to-r from-[#F5F6F8] via-[#F5F6F8]/80 to-transparent" aria-hidden="true"></div>
+        <!-- Fade Gradient Sisi Kanan -->
+        <div class="marquee-fade-right absolute right-0 top-0 bottom-0 w-20 sm:w-36 md:w-48 z-10 pointer-events-none bg-gradient-to-l from-[#F5F6F8] via-[#F5F6F8]/80 to-transparent" aria-hidden="true"></div>
+
+        <!-- Container Marquee Utama -->
+        <div class="marquee-container flex overflow-hidden w-full">
+          <!-- Set 1 (Track Utama) -->
+          <div class="marquee-track flex shrink-0 items-center gap-3 sm:gap-4 md:gap-5 animate-marquee group-hover:[animation-play-state:paused] hover:[animation-play-state:paused] pr-3 sm:pr-4 md:pr-5">
+            <!-- Item: PHP -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#777BB4]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-5.5 13.5l1.2-6.5h2.5c1.4 0 2.3.7 2.1 2-.2 1.4-1.3 2.1-2.7 2.1H8.5l-.6 2.4H6.5zm8.5 0l1.2-6.5h2.5c1.4 0 2.3.7 2.1 2-.2 1.4-1.3 2.1-2.7 2.1H17l-.6 2.4H15zm-6.2-4.1h.9c.7 0 1.2-.3 1.3-.9.1-.5-.2-.9-.8-.9h-.9l-.5 1.8zm8.5 0h.9c.7 0 1.2-.3 1.3-.9.1-.5-.2-.9-.8-.9h-.9l-.5 1.8z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">PHP</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Core</span>
+            </div>
+
+            <!-- Item: Laravel -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#FF2D20]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 6.5l-8.7-5c-.3-.2-.7-.2-1 0l-8.7 5c-.3.2-.5.5-.5.8v10.4c0 .3.2.7.5.8l8.7 5c.1.1.3.1.5.1s.4 0 .5-.1l8.7-5c.3-.2.5-.5.5-.8V7.3c0-.3-.2-.6-.5-.8zm-9.2-3.8l6.8 3.9-2.7 1.6-6.8-3.9 2.7-1.6zm-1 18.2l-6.8-3.9V9.3l6.8 3.9v7.7zm1-9.4L5.2 7.6l2.7-1.6 6.8 3.9-2.7 1.6zm1 9.4V13.2l6.8-3.9v7.7l-6.8 3.9z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Laravel</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">MVC / Backend</span>
+            </div>
+
+            <!-- Item: Python -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#3776AB]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 2c-5.2 0-4.9 2.3-4.9 2.3l.01 2.4h5v.7H4.6S2 7.1 2 12.3s2.3 5 2.3 5l1.4-.01v-2c0-2.3 2-2.3 2-2.3h4.9s1.9.03 1.9-1.9V4c0-2-2.6-2-2.6-2zm-2.7 1.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm2.9 18.5c5.2 0 4.9-2.3 4.9-2.3l-.01-2.4h-5v-.7h7.4s2.6.3 2.6-4.9-2.3-5-2.3-5l-1.4.01v2c0 2.3-2 2.3-2 2.3h-4.9s-1.9-.03-1.9 1.9v9.1c0 2 2.6 2 2.6 2zm2.7-1.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Python</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Language</span>
+            </div>
+
+            <!-- Item: Streamlit -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#FF4B4B]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3.5L20 13.5l-4.5 7h-7l-4.5-7 5.5-10h10.5zm-2.5 4l-3.5 6.5 3.5 5 3.5-5-3.5-6.5z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Streamlit</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Data App</span>
+            </div>
+
+            <!-- Item: JavaScript -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center rounded overflow-hidden">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M7 16.8c.4.7 1 1.2 2 1.2 1.1 0 1.8-.6 1.8-1.6v-6h-1.8v5.9c0 .4-.2.6-.6.6-.3 0-.6-.2-.8-.6L7 16.8zm7.3-4.6c-.9 0-1.5.4-1.8.9l1.4.9c.2-.3.5-.5.9-.5.5 0 .8.3.8.7v.1c-.3-.2-.8-.4-1.5-.4-1.4 0-2.2.8-2.2 2 0 1.3.9 2 2.2 2 .7 0 1.3-.3 1.6-.7v.6h1.7v-3.7c0-1.5-1-2.3-2.3-2.3zm.4 3.7c0 .6-.4 1-1 1-.5 0-.8-.3-.8-.7 0-.5.4-.8 1-.8h.8v.5z" fill="#000000"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">JavaScript</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">ES6+</span>
+            </div>
+
+            <!-- Item: React -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#61DAFB]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">React</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Frontend</span>
+            </div>
+
+            <!-- Item: MySQL -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#00758F]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.48 6 2s-2.13 2-6 2-6-1.48-6-2 2.13-2 6-2zm6 5.16c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96V8.62C7.32 9.47 9.48 10 12 10s4.68-.53 6-1.38v1.54zm0 4c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96v-1.54c1.32.85 3.48 1.38 6 1.38s4.68-.53 6-1.38v1.54zm0 4c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96v-1.54c1.32.85 3.48 1.38 6 1.38s4.68-.53 6-1.38v1.54z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">MySQL / MariaDB</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Database</span>
+            </div>
+
+            <!-- Item: Tailwind CSS -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#06B6D4]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.335 6.182 14.974 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.335 13.382 8.974 12 6.001 12z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Tailwind CSS</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Styling</span>
+            </div>
+
+            <!-- Item: Git & GitHub -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#24292E]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Git &amp; GitHub</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">VCS</span>
+            </div>
+
+            <!-- Item: REST API -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#1F5C6B]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/><path d="M6 6h.01"/><path d="M10 6h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M6 16h.01"/><path d="M10 16h.01"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">RESTful API</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Integration</span>
+            </div>
+
+            <!-- Item: Vercel -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L24 22H0L12 2Z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Vercel</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Deployment</span>
+            </div>
+
+            <!-- Item: Next.js -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.66 17.55l-7.05-9.15v9.15H9.1V6.45h1.76l6.8 8.87V6.45h1.51v11.1h-1.51z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Next.js</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Framework</span>
+            </div>
+
+            <!-- Item: Docker -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#2496ED]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185zm-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185zm0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186zm-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186zm-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.186.186.186zm5.893 2.715h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185zm-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185zm-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.136a.186.186 0 00-.186.185v1.888c0 .102.084.185.186.185zm-2.928 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H2.208a.186.186 0 00-.186.185v1.888c0 .102.084.185.186.185zm21.606 2.053c-.31-.19-.94-.37-1.74-.37-1.12 0-2.12.39-2.73 1.04-.49-.24-1.22-.38-2.09-.38-.97 0-1.8.18-2.39.49-.62-.36-1.52-.57-2.54-.57-1.02 0-1.92.21-2.54.57-.61-.31-1.44-.49-2.39-.49-.87 0-1.6.14-2.09.38-.61-.65-1.61-1.04-2.73-1.04-.8 0-1.43.18-1.74.37-.41.25-.66.69-.66 1.18v.5c0 3.86 3.14 7 7 7h9c4.97 0 9-4.03 9-9 0-.3-.08-.58-.23-.83-.17-.28-.42-.48-.73-.55z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Docker</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">DevOps</span>
+            </div>
+
+            <!-- Item: Linux Terminal -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Linux CLI</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Environment</span>
+            </div>
+          </div>
+
+          <!-- Set 2 (Duplikasi untuk Seamless Infinite Loop) -->
+          <div class="marquee-track flex shrink-0 items-center gap-3 sm:gap-4 md:gap-5 animate-marquee group-hover:[animation-play-state:paused] hover:[animation-play-state:paused] pr-3 sm:pr-4 md:pr-5" aria-hidden="true">
+            <!-- Item: PHP -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#777BB4]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-5.5 13.5l1.2-6.5h2.5c1.4 0 2.3.7 2.1 2-.2 1.4-1.3 2.1-2.7 2.1H8.5l-.6 2.4H6.5zm8.5 0l1.2-6.5h2.5c1.4 0 2.3.7 2.1 2-.2 1.4-1.3 2.1-2.7 2.1H17l-.6 2.4H15zm-6.2-4.1h.9c.7 0 1.2-.3 1.3-.9.1-.5-.2-.9-.8-.9h-.9l-.5 1.8zm8.5 0h.9c.7 0 1.2-.3 1.3-.9.1-.5-.2-.9-.8-.9h-.9l-.5 1.8z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">PHP</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Core</span>
+            </div>
+
+            <!-- Item: Laravel -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#FF2D20]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2 6.5l-8.7-5c-.3-.2-.7-.2-1 0l-8.7 5c-.3.2-.5.5-.5.8v10.4c0 .3.2.7.5.8l8.7 5c.1.1.3.1.5.1s.4 0 .5-.1l8.7-5c.3-.2.5-.5.5-.8V7.3c0-.3-.2-.6-.5-.8zm-9.2-3.8l6.8 3.9-2.7 1.6-6.8-3.9 2.7-1.6zm-1 18.2l-6.8-3.9V9.3l6.8 3.9v7.7zm1-9.4L5.2 7.6l2.7-1.6 6.8 3.9-2.7 1.6zm1 9.4V13.2l6.8-3.9v7.7l-6.8 3.9z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Laravel</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">MVC / Backend</span>
+            </div>
+
+            <!-- Item: Python -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#3776AB]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 2c-5.2 0-4.9 2.3-4.9 2.3l.01 2.4h5v.7H4.6S2 7.1 2 12.3s2.3 5 2.3 5l1.4-.01v-2c0-2.3 2-2.3 2-2.3h4.9s1.9.03 1.9-1.9V4c0-2-2.6-2-2.6-2zm-2.7 1.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm2.9 18.5c5.2 0 4.9-2.3 4.9-2.3l-.01-2.4h-5v-.7h7.4s2.6.3 2.6-4.9-2.3-5-2.3-5l-1.4.01v2c0 2.3-2 2.3-2 2.3h-4.9s-1.9-.03-1.9 1.9v9.1c0 2 2.6 2 2.6 2zm2.7-1.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0 1.8z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Python</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Language</span>
+            </div>
+
+            <!-- Item: Streamlit -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#FF4B4B]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3.5L20 13.5l-4.5 7h-7l-4.5-7 5.5-10h10.5zm-2.5 4l-3.5 6.5 3.5 5 3.5-5-3.5-6.5z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Streamlit</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Data App</span>
+            </div>
+
+            <!-- Item: JavaScript -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center rounded overflow-hidden">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M7 16.8c.4.7 1 1.2 2 1.2 1.1 0 1.8-.6 1.8-1.6v-6h-1.8v5.9c0 .4-.2.6-.6.6-.3 0-.6-.2-.8-.6L7 16.8zm7.3-4.6c-.9 0-1.5.4-1.8.9l1.4.9c.2-.3.5-.5.9-.5.5 0 .8.3.8.7v.1c-.3-.2-.8-.4-1.5-.4-1.4 0-2.2.8-2.2 2 0 1.3.9 2 2.2 2 .7 0 1.3-.3 1.6-.7v.6h1.7v-3.7c0-1.5-1-2.3-2.3-2.3zm.4 3.7c0 .6-.4 1-1 1-.5 0-.8-.3-.8-.7 0-.5.4-.8 1-.8h.8v.5z" fill="#000000"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">JavaScript</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">ES6+</span>
+            </div>
+
+            <!-- Item: React -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#61DAFB]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(0 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">React</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Frontend</span>
+            </div>
+
+            <!-- Item: MySQL -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#00758F]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.48 6 2s-2.13 2-6 2-6-1.48-6-2 2.13-2 6-2zm6 5.16c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96V8.62C7.32 9.47 9.48 10 12 10s4.68-.53 6-1.38v1.54zm0 4c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96v-1.54c1.32.85 3.48 1.38 6 1.38s4.68-.53 6-1.38v1.54zm0 4c-.78.43-1.89.77-3.18.96-.86.13-1.82.2-2.82.2s-1.96-.07-2.82-.2c-1.29-.19-2.4-.53-3.18-.96v-1.54c1.32.85 3.48 1.38 6 1.38s4.68-.53 6-1.38v1.54z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">MySQL / MariaDB</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Database</span>
+            </div>
+
+            <!-- Item: Tailwind CSS -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#06B6D4]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228 1.565-.89 2.288-1.624C16.335 6.182 14.974 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228 1.565-.89 2.288-1.624C10.335 13.382 8.974 12 6.001 12z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Tailwind CSS</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Styling</span>
+            </div>
+
+            <!-- Item: Git & GitHub -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#24292E]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Git &amp; GitHub</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">VCS</span>
+            </div>
+
+            <!-- Item: REST API -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#1F5C6B]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/><path d="M6 6h.01"/><path d="M10 6h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M6 16h.01"/><path d="M10 16h.01"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">RESTful API</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Integration</span>
+            </div>
+
+            <!-- Item: Vercel -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L24 22H0L12 2Z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Vercel</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Deployment</span>
+            </div>
+
+            <!-- Item: Next.js -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.66 17.55l-7.05-9.15v9.15H9.1V6.45h1.76l6.8 8.87V6.45h1.51v11.1h-1.51z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Next.js</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Framework</span>
+            </div>
+
+            <!-- Item: Docker -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#2496ED]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185zm-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185zm0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186zm-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186zm-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.186.186.186zm5.893 2.715h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185zm-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185zm-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.136a.186.186 0 00-.186.185v1.888c0 .102.084.185.186.185zm-2.928 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H2.208a.186.186 0 00-.186.185v1.888c0 .102.084.185.186.185zm21.606 2.053c-.31-.19-.94-.37-1.74-.37-1.12 0-2.12.39-2.73 1.04-.49-.24-1.22-.38-2.09-.38-.97 0-1.8.18-2.39.49-.62-.36-1.52-.57-2.54-.57-1.02 0-1.92.21-2.54.57-.61-.31-1.44-.49-2.39-.49-.87 0-1.6.14-2.09.38-.61-.65-1.61-1.04-2.73-1.04-.8 0-1.43.18-1.74.37-.41.25-.66.69-.66 1.18v.5c0 3.86 3.14 7 7 7h9c4.97 0 9-4.03 9-9 0-.3-.08-.58-.23-.83-.17-.28-.42-.48-.73-.55z"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Docker</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">DevOps</span>
+            </div>
+
+            <!-- Item: Linux Terminal -->
+            <div class="marquee-item inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border border-[#E3E5EA] shadow-sm hover:border-[#1F5C6B] hover:shadow-md transition-all duration-200 cursor-default">
+              <span class="marquee-icon w-5 h-5 flex items-center justify-center text-[#12151C]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span class="marquee-name font-semibold text-sm text-[#12151C]">Linux CLI</span>
+              <span class="marquee-tag font-mono text-[11px] text-[#0F3641] bg-[#E4EEEC] px-2 py-0.5 rounded-full">Environment</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- ABOUT -->
       <section class="about wrap" id="about">
@@ -138,7 +485,22 @@
           <!-- PROYEK 1 -->
           <article class="project-card">
             <div class="project-media">
-              <img src="1.png" class="project-img" alt="Aplikasi Rumah Makan Sederhana" />
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span class="b-dot b-dot-red"></span>
+                  <span class="b-dot b-dot-yellow"></span>
+                  <span class="b-dot b-dot-green"></span>
+                </div>
+                <div class="browser-address">rumah-makan.streamlit.app</div>
+                <div class="browser-badge-live">
+                  <span class="live-dot-ping"></span>
+                  <span class="live-dot"></span>
+                  Live
+                </div>
+              </div>
+              <div class="project-img-wrapper">
+                <img src="1.png" class="project-img" alt="Aplikasi Rumah Makan Sederhana" />
+              </div>
             </div>
             <div class="project-info">
               <span class="project-tag">PROJECT 01 • STREAMLIT APP</span>
@@ -160,7 +522,17 @@
           <!-- PROYEK 2 -->
           <article class="project-card">
             <div class="project-media">
-              <img src="2.png" class="project-img" alt="SIMKM - Sistem Informasi Manajemen Kursus Multibahasa" />
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span class="b-dot b-dot-red"></span>
+                  <span class="b-dot b-dot-yellow"></span>
+                  <span class="b-dot b-dot-green"></span>
+                </div>
+                <div class="browser-address">simkm-course.local</div>
+              </div>
+              <div class="project-img-wrapper">
+                <img src="2.png" class="project-img" alt="SIMKM - Sistem Informasi Manajemen Kursus Multibahasa" />
+              </div>
             </div>
             <div class="project-info">
               <span class="project-tag">PROJECT 02 • WEB MANAGEMENT SYSTEM</span>
@@ -183,7 +555,22 @@
           <!-- PROYEK 3 -->
           <article class="project-card">
             <div class="project-media">
-              <img src="3.png" class="project-img" alt="AjarinDong - Pusat Mentorship Eksklusif" />
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span class="b-dot b-dot-red"></span>
+                  <span class="b-dot b-dot-yellow"></span>
+                  <span class="b-dot b-dot-green"></span>
+                </div>
+                <div class="browser-address">ajarin-dong-eta.vercel.app</div>
+                <div class="browser-badge-live">
+                  <span class="live-dot-ping"></span>
+                  <span class="live-dot"></span>
+                  Live
+                </div>
+              </div>
+              <div class="project-img-wrapper">
+                <img src="3.png" class="project-img" alt="AjarinDong - Pusat Mentorship Eksklusif" />
+              </div>
             </div>
             <div class="project-info">
               <span class="project-tag">PROJECT 03 • MENTORSHIP PLATFORM</span>
@@ -216,11 +603,21 @@
           </div>
 
           <div class="contact-grid">
-            <a href="mailto:fata.rmdhn@gmail.com" class="contact-card contact-card-main">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">fata.rmdhn@gmail.com</span>
-              <span class="contact-arrow">↗</span>
-            </a>
+            <div class="contact-card contact-card-main">
+              <div class="contact-main-body">
+                <span class="contact-label">Email</span>
+                <span class="contact-value" id="email-address">fata.rmdhn@gmail.com</span>
+              </div>
+              <div class="contact-main-actions">
+                <button type="button" class="btn-copy-card" id="contactCopyEmailBtn" title="Salin alamat email">
+                  <svg class="w-4 h-4 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-label">Salin</span>
+                </button>
+                <a href="mailto:fata.rmdhn@gmail.com" class="contact-mail-link" aria-label="Buka email app">
+                  <span class="contact-arrow">↗</span>
+                </a>
+              </div>
+            </div>
 
             <a href="https://github.com/FataRamadhan" target="_blank" rel="noopener" class="contact-card">
               <span class="contact-label">GitHub</span>
@@ -243,6 +640,12 @@
         </div>
       </section>
     </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast-notification" role="alert" aria-live="polite">
+      <svg class="w-4 h-4 text-[#1F5C6B] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="toast-message">Email berhasil disalin ke clipboard!</span>
+    </div>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
